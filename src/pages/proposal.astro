@@ -1,0 +1,111 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Stats from '~/components/widgets/Stats.astro';
+
+const metadata = {
+  title: 'Proposal EXPRO Data Platform',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    actions={[
+      { variant: 'primary', text: 'Lihat Arsitektur', href: '#features' },
+      { text: 'Live Demo', href: '#' },
+    ]}
+    image={{ src: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2070', alt: 'Industrial Data' }}
+  >
+    <slot name="title">
+      Proyek EXPRO: <span class="text-accent dark:text-white highlight">Modern Engineering Intelligence</span>
+    </slot>
+    <slot name="subtitle">
+      Transformasi data pabrik semen dari silo menjadi wawasan strategis menggunakan Modern Data Stack (Mage AI, DuckDB, R2).
+    </slot>
+  </Hero>
+
+  <Features
+    id="features"
+    tagline="Key Benefits"
+    title="Kenapa EXPRO?"
+    subtitle="Solusi efisiensi tinggi dengan infrastruktur yang optimal."
+    items={[
+      {
+        title: 'Otomasi ETL',
+        description: 'Penarikan data dari MSSQL & Postgres terjadwal otomatis via Mage AI.',
+        icon: 'tabler:rocket',
+      },
+      {
+        title: 'Edge Analytics',
+        description: 'Query data super cepat langsung di browser menggunakan DuckDB-Wasm.',
+        icon: 'tabler:bolt',
+      },
+      {
+        title: 'Skalabilitas Cloud',
+        description: 'Penyimpanan format Parquet di Cloudflare R2 untuk biaya operasional rendah.',
+        icon: 'tabler:cloud-computing',
+      },
+    ]}
+  />
+
+  <Content
+    isReversed
+    tagline="Arsitektur"
+    title="Data Pipeline & Infrastructure"
+    items={[
+      {
+        title: 'Infrastruktur Lokal',
+        description: 'Proxmox VE pada Workstation High-Spec untuk menjamin ketersediaan resource.',
+      },
+      {
+        title: 'Keamanan Lapis Baja',
+        description: 'Integrasi Cloudflare Zero Trust dan Microsoft Entra ID untuk akses remote aman.',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=2000',
+      alt: 'Data Center Image',
+    }}
+  >
+    <slot name="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Hybrid Cloud Strategy</h3>
+      Menghubungkan database lokal pabrik dengan kecepatan cloud tanpa biaya langganan database yang mahal.
+    </slot>
+  </Content>
+
+  <Steps
+    title="Rencana Eksekusi PoC"
+    items={[
+      {
+        title: 'Fase 1: Ingestion',
+        description: 'Konfigurasi Mage AI untuk sinkronisasi MSSQL ke format Parquet.',
+        icon: 'tabler:database-import',
+      },
+      {
+        title: 'Fase 2: Cloud Sync',
+        description: 'Otomasi upload Parquet ke Cloudflare R2 bucket.',
+        icon: 'tabler:cloud-upload',
+      },
+      {
+        title: 'Fase 3: Visualization',
+        description: 'Integrasi DuckDB-Wasm di platform ini untuk dashboard interaktif.',
+        icon: 'tabler:device-desktop-analytics',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=2070',
+      alt: 'Technology Steps',
+    }}
+  />
+
+  <Stats
+    stats={[
+      { title: 'Data Lag', amount: '< 60m' },
+      { title: 'Storage Savings', amount: '90%' },
+      { title: 'Hardware Cost', amount: 'Rp 45jt' },
+    ]}
+  />
+</Layout>
