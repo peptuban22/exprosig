@@ -11,6 +11,9 @@ import icon from 'astro-icon';
 import compress from 'astro-compress';
 import type { AstroIntegration } from 'astro';
 
+// 1. Import Clerk Integration
+import clerk from '@clerk/astro';
+
 import astrowind from './vendor/integration';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
@@ -24,9 +27,13 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
 
 export default defineConfig({
-  output: 'static',
+  // Ubah ke 'hybrid' atau 'server' karena Clerk membutuhkan SSR/Middleware untuk mengecek login
+  output: 'server',
 
   integrations: [
+    // 2. Tambahkan clerk() di bagian awal integrasi
+    clerk(),
+    
     tailwind({
       applyBaseStyles: false,
     }),
